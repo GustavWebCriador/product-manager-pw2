@@ -1,0 +1,117 @@
+:root {
+    --primaria: #173d33;
+    --fundo: #f3f7f5;
+    --branco: #fff;
+    --texto: #253b33;
+    --borda: #dfe7e3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.cabecalho {
+    background: var(--primaria);
+    color: #fff;
+    padding: 30px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.cabecalho h1 { margin: 0 0 8px; }
+.cabecalho p { margin: 0; opacity: 0.85; }
+
+button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #9be866;
+    color: #173d33;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover { background: #83d64f; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card, .painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.card h2 { font-size: 14px; color: #71837b; margin: 0 0 15px; }
+.card strong { font-size: 32px; }
+.painel { margin-bottom: 25px; }
+.painel h2 { margin-top: 0; font-size: 20px; }
+
+.tabela-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px; text-align: left; border-bottom: 1px solid var(--borda); }
+th { background: #f7faf8; font-size: 13px; }
+td { font-size: 14px; }
+
+.status { color: #70847a; font-size: 13px; }
+.status.erro, .mensagem.erro { color: #bf3838; }
+.mensagem { font-size: 14px; margin: 12px 0; }
+.mensagem.sucesso { color: #237443; }
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f7faf8;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.campo { display: flex; flex-direction: column; gap: 7px; }
+.campo label { font-size: 14px; font-weight: 600; }
+
+.campo input, .campo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd9d1;
+    border-radius: 7px;
+    background: white;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.campo input:focus, .campo select:focus {
+    outline: 2px solid #68aa81;
+    outline-offset: 1px;
+}
+
+.campo-checkbox { justify-content: center; }
+.campo-checkbox label { display: flex; align-items: center; gap: 8px; }
+.campo-checkbox input { width: auto; }
+.formulario button { align-self: end; }
+
+@media (max-width: 700px) {
+    .cabecalho { flex-direction: column; align-items: flex-start; }
+    .resumo, .formulario { grid-template-columns: 1fr; }
+}

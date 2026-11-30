@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product Manager: gerenciamento de categorias, fornecedores e produtos.">
+    <title>Product Manager</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- ES Modules: substitui o antigo js/script.js -->
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div>
+            <h1>Product Manager</h1>
+            <p>Gerenciamento de categorias, fornecedores e produtos</p>
+        </div>
+        <button id="btn-atualizar" type="button">Atualizar dados</button>
+    </header>
+
+    <main class="container">
+        <section class="resumo" aria-label="Resumo de registros">
+            <article class="card">
+                <h2>Categorias</h2>
+                <strong id="total-categorias">—</strong>
+            </article>
+            <article class="card">
+                <h2>Fornecedores</h2>
+                <strong id="total-fornecedores">—</strong>
+            </article>
+            <article class="card">
+                <h2>Produtos</h2>
+                <strong id="total-produtos">—</strong>
+            </article>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-categorias">
+            <h2 id="titulo-categorias">Gerenciamento de Categorias</h2>
+            <form id="form-categoria" class="formulario">
+                <div class="campo">
+                    <label for="categoria-nome">Nome da categoria</label>
+                    <input type="text" id="categoria-nome" maxlength="100" placeholder="Ex.: Informática" required>
+                </div>
+                <div class="campo">
+                    <label for="categoria-descricao">Descrição</label>
+                    <input type="text" id="categoria-descricao" placeholder="Descrição da categoria">
+                </div>
+                <button type="submit">Cadastrar categoria</button>
+            </form>
+            <p id="mensagem-categoria" class="mensagem" aria-live="polite"></p>
+            <p id="status-categorias" class="status" aria-live="polite"></p>
+            <div class="tabela-container">
+                <table>
+                    <thead><tr><th>ID</th><th>Nome</th><th>Descrição</th></tr></thead>
+                    <tbody id="lista-categorias"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-fornecedores">
+            <h2 id="titulo-fornecedores">Gerenciamento de Fornecedores</h2>
+            <form id="form-fornecedor" class="formulario">
+                <div class="campo">
+                    <label for="fornecedor-nome">Nome do fornecedor</label>
+                    <input type="text" id="fornecedor-nome" maxlength="150" placeholder="Ex.: CorpTech" required>
+                </div>
+                <div class="campo">
+                    <label for="fornecedor-email">E-mail</label>
+                    <input type="email" id="fornecedor-email" maxlength="150" placeholder="contato@empresa.com.br" required>
+                </div>
+                <button type="submit">Cadastrar fornecedor</button>
+            </form>
+            <p id="mensagem-fornecedor" class="mensagem" aria-live="polite"></p>
+            <p id="status-fornecedores" class="status" aria-live="polite"></p>
+            <div class="tabela-container">
+                <table>
+                    <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th></tr></thead>
+                    <tbody id="lista-fornecedores"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-produtos">
+            <h2 id="titulo-produtos">Gerenciamento de Produtos</h2>
+            <form id="form-produto" class="formulario">
+                <div class="campo">
+                    <label for="produto-nome">Nome do produto</label>
+                    <input type="text" id="produto-nome" maxlength="255" placeholder="Ex.: Mouse Gamer" required>
+                </div>
+                <div class="campo">
+                    <label for="produto-descricao">Descrição</label>
+                    <input type="text" id="produto-descricao" placeholder="Descrição do produto">
+                </div>
+                <div class="campo">
+                    <label for="produto-categoria">Categoria</label>
+                    <select id="produto-categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="produto-fornecedor">Fornecedor</label>
+                    <select id="produto-fornecedor" required>
+                        <option value="">Selecione um fornecedor</option>
+                    </select>
+                </div>
+                <div class="campo campo-checkbox">
+                    <label for="produto-ativo"><input type="checkbox" id="produto-ativo" checked>Produto ativo</label>
+                </div>
+                <button type="submit">Cadastrar produto</button>
+            </form>
+            <p id="mensagem-produto" class="mensagem" aria-live="polite"></p>
+            <p id="status-produtos" class="status" aria-live="polite"></p>
+            <div class="tabela-container">
+                <table>
+                    <thead><tr><th>ID</th><th>Produto</th><th>Categoria</th><th>Fornecedor</th><th>Status</th></tr></thead>
+                    <tbody id="lista-produtos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
